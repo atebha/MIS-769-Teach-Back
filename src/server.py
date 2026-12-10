@@ -2,7 +2,7 @@
 import logging
 import sys
 
-from mcp.server.mcpserver import mcpserver
+from mcp.server.mcpserver import MCPServer
 
 from data import ensure_database
 from tools import query, schema
@@ -11,7 +11,7 @@ from tools import query, schema
 logging.basicConfig(level=logging.INFO, stream=sys.stderr)
 log = logging.getLogger("chinook-mcp")
 
-mcp = mcpserver("chinook")
+mcp = MCPServer("chinook")
 
 
 @mcp.tool()
