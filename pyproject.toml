@@ -1,0 +1,25 @@
+[project]
+name = "chinook-mcp"
+version = "0.1.0"
+description = "Local MCP server for querying the Chinook SQLite database with an LLM"
+readme = "ReadMe.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp[cli]",
+    "keyring",
+    # Add these as we build the tools that need them:
+    # "matplotlib",   # chart_data
+    # "anthropic",    # llm.py (swap for your provider's SDK)
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
