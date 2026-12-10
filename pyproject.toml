@@ -7,9 +7,9 @@ requires-python = ">=3.10"
 dependencies = [
     "mcp[cli]>=2,<3",
     "keyring",
+    "anthropic",    # llm.py (swap for your provider's SDK)
     # Add these as we build the tools that need them:
     # "matplotlib",   # chart_data
-    # "anthropic",    # llm.py (swap for your provider's SDK)
 ]
 
 [project.optional-dependencies]
