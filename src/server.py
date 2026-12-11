@@ -5,7 +5,7 @@ import sys
 from mcp.server.mcpserver import MCPServer
 
 from data import ensure_database
-from tools import query, schema
+from tools import ask, query, schema
 
 # stdout carries the MCP protocol, so log to stderr only. Never print().
 logging.basicConfig(level=logging.INFO, stream=sys.stderr)
@@ -28,6 +28,15 @@ def run_readonly_sql(sql: str) -> str:
     statement is allowed, results are capped, and long queries time out. If the
     query fails, the error message explains why so you can correct it."""
     return query.run_readonly_sql(sql)
+
+
+@mcp.tool()
+def ask_data(question: str) -> str:
+    """Answer a plain-English question about the Chinook music store (artists,
+    albums, tracks, customers, invoices, sales). An LLM inside this server writes
+    the SQL, runs it read-only, and summarizes the result. Returns a short answer,
+    the SQL that was used, and the data rows so the answer can be checked."""
+    return ask.ask_data(question)
 
 
 def main() -> None:
