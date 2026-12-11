@@ -11,7 +11,7 @@ def use_sample_db(sample_db, monkeypatch):
 
 async def test_tools_are_registered():
     names = {tool.name for tool in await mcp.list_tools()}
-    assert {"get_schema", "run_readonly_sql"} <= names
+    assert {"get_schema", "run_readonly_sql", "ask_data"} <= names
 
 
 async def test_every_tool_has_a_description():
@@ -34,3 +34,11 @@ async def test_run_readonly_sql_tool():
 async def test_unsafe_sql_comes_back_as_error_text():
     result = await mcp.call_tool("run_readonly_sql", {"sql": "DROP TABLE Artist"})
     assert "Error" in str(result)
+
+
+async def test_ask_data_tool(monkeypatch):
+    replies = iter(["SELECT Name FROM Artist ORDER BY ArtistId", "There are three artists."])
+    monkeypatch.setattr("tools.llm.complete", lambda system, user, **kw: next(replies))
+
+    result = await mcp.call_tool("ask_data", {"question": "List the artists"})
+    assert "AC/DC" in str(result)
