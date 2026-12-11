@@ -1,38 +1,14 @@
-# Secrets (never commit)
-secrets.txt
-.env
-*.key
-
-# Data (large, and downloaded separately)
-data/
-*.db
-*.sqlite
-*.sqlite3
-
-# Kaggle credentials
-kaggle.json
-.kaggle/
-
-# Python virtual environment
+# environments
+tb/
 .venv/
-venv/
-env/
 
-# Python cache and build files
+# python
 __pycache__/
-*.py[cod]
-*.egg-info/
-build/
-dist/
-
-# Test and lint caches
+*.pyc
 .pytest_cache/
-.ruff_cache/
-.coverage
-htmlcov/
+*.egg-info/
 
-# Editor and OS files
-.vscode/
-.idea/
+# local data and secrets
+data/*.sqlite
+.env
 .DS_Store
-Thumbs.db
