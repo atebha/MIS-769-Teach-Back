@@ -1,0 +1,42 @@
+cp pyproject.toml pyproject.toml.bak
+
+cat > pyproject.toml <<'EOF'
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chinook-mcp"
+version = "0.1.0"
+description = "Local MCP server over the Chinook SQLite database, with an LLM-powered sales assistant demo notebook"
+readme = "README.md"
+requires-python = ">=3.10"
+
+# Needed to run the server itself
+dependencies = [
+    "mcp",
+    "anthropic",
+    "python-dotenv",
+]
+
+[project.optional-dependencies]
+# Needed only to run notebooks/MCP_Chinook_Sales_Assistant.ipynb
+notebook = [
+    "jupyter",
+    "ipykernel",
+    "pandas",
+    "matplotlib",
+]
+# Needed for tests
+dev = [
+    "pytest",
+]
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "src"]
+testpaths = ["tests"]
+addopts = "-q"
+EOF
