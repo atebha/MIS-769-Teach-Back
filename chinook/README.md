@@ -4,9 +4,6 @@ An MCP server with sales tools, connected to an AI agent. The data is the public
 [Chinook sample database](https://github.com/lerocha/chinook-database): a made-up online music store
 with customers, invoices, tracks, and genres. No real people.
 
-This is a core version made to show the MCP pattern. It's adapted from a fuller version on a
-scholarship example and doesn't yet have the teach-back write-up parts (what MCP is, why it matters, etc.).
-
 ## Files
 
 | File | What it is |
@@ -82,5 +79,4 @@ The notebook has its own copy of the server in its `%%writefile` cell. If you ch
 
 ## AI acknowledgment
 
-Built with help from Claude (Anthropic). The tool answers were compared to separate SQL queries,
-but this version hasn't been reviewed as closely as the scholarship version, since it was made to show the MCP pattern.
+Built with help from Claude (Anthropic). The tool answers were compared to separate SQL queries.
